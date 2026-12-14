@@ -1,0 +1,30 @@
+:root {
+  --r-background-color: #0a1325;
+  --r-main-color: #e6edf8;
+  --r-heading-color: #f5f8ff;
+  --r-heading-text-transform: none;
+  --r-heading-line-height: 1.04;
+  --r-link-color: #8bdcff;
+}
+
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal .slides h1 {
+  font-size: 2.65em;
+  letter-spacing: -0.045em;
+}
+
+.reveal .slides h2 {
+  font-size: 1.7em;
+  letter-spacing: -0.035em;
+}
+
+.reveal #title p {
+  color: var(--r-link-color);
+}
+
+.reveal .slides li + li {
+  margin-top: 0.35em;
+}
