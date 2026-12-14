@@ -12,9 +12,22 @@
 <body>
   <main class="reveal">
     <div class="slides">
+      <section id="mystery" data-background-color="#000" data-transition="fade">
+        <div class="opening">
+          <div class="prompt">
+            <h2>What is<br>this?</h2>
+            <p class="fragment" id="answer">The transporter<br>from <i>Star Trek</i></p>
+          </div>
+          <div class="cutaway">
+            <img src="./device.png" alt="Cutaway of a machine with an operator at a console and a person standing on a platform">
+          </div>
+        </div>
+        <aside class="notes">Give the audience time to guess. Advance to reveal the answer. Ask what would happen if you beamed someone straight up to the altitude of a satellite. What would keep them in orbit?</aside>
+      </section>
+
       <section id="title">
         <h1>Orbital<br>Mechanics 101</h1>
-        <p>How satellites move around Earth</p>
+        <p>How do you stay in orbit once you get there?</p>
       </section>
 
       <section id="outline">
@@ -30,12 +43,17 @@
     </div>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/plugin/notes.js"></script>
   <script>
     Reveal.initialize({
+      width: 1100,
+      height: 620,
+      plugins: [RevealNotes],
       hash: true,
       slideNumber: 'c/t',
       transition: 'fade'
     });
   </script>
+  <script src="./beam.js"></script>
 </body>
 </html>

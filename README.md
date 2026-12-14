@@ -1,6 +1,10 @@
 # Orbital Mechanics 101
 
-A Reveal.js starter deck with a title slide and an outline. Add slides as
+The opening question uses the cutaway from slide 2 of the original Orbital
+Mechanics 101 presentation. Advance once to reveal the answer and the
+Three.js beam, then advance again for the title. Press S for speaker notes.
+
+Add slides as
 `<section>` elements inside `.slides` in `index.html`. Presentation styling
 is in `theme.css`.
 

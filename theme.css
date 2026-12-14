@@ -28,3 +28,45 @@
 .reveal .slides li + li {
   margin-top: 0.35em;
 }
+
+.opening {
+  display: grid;
+  grid-template-columns: 350px 750px;
+  align-items: center;
+}
+
+.reveal .prompt h2 {
+  font-size: 2.15em;
+}
+
+.reveal #answer {
+  color: var(--r-link-color);
+  font-size: 0.86em;
+  line-height: 1.2;
+}
+
+/* Frame the drawing within the original 1600 × 900 slide. */
+.cutaway {
+  position: relative;
+  overflow: hidden;
+  height: 540px;
+}
+
+.reveal .cutaway img {
+  position: absolute;
+  width: 1080px;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  left: -148px;
+  top: -34px;
+}
+
+.cutaway canvas {
+  position: absolute;
+  left: 405px;
+  top: 102px;
+  width: 84px;
+  height: 164px;
+  pointer-events: none;
+}
