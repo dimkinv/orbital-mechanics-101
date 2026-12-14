@@ -1,10 +1,34 @@
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("./vendor/space-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
 :root {
-  --r-background-color: #0a1325;
+  --r-main-font: "Space Grotesk", sans-serif;
+  --r-heading-font: var(--r-main-font);
+  --r-heading-font-weight: 700;
+  --r-main-font-size: 38px;
+  --r-background-color: #040914;
   --r-main-color: #e6edf8;
   --r-heading-color: #f5f8ff;
   --r-heading-text-transform: none;
   --r-heading-line-height: 1.04;
   --r-link-color: #8bdcff;
+}
+
+#sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+main.reveal {
+  position: relative;
+  background: transparent;
 }
 
 .reveal .slides {
@@ -37,6 +61,8 @@
 }
 
 .prompt {
+  align-self: center;
+  height: 298px;
   padding-left: 38px;
   position: relative;
   z-index: 1;
@@ -46,6 +72,25 @@
   font-size: 2.4em;
   line-height: 0.98;
   letter-spacing: -0.055em;
+}
+
+.reveal #inside h2 {
+  font-size: 2.15em;
+  white-space: nowrap;
+}
+
+/* Keep the shared canvas opaque when the two questions trade places. */
+.reveal .slides:has(#inside.present, #mystery.present) > :is(#mystery, #inside) {
+  transition-duration: 1ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(#inside, #mystery).present .prompt {
+    animation: hint-in 450ms ease-out;
+  }
+  @keyframes hint-in {
+    from { opacity: 0; transform: translateY(12px); }
+  }
 }
 
 .reveal #answer {
@@ -72,4 +117,365 @@
   height: 100%;
   display: block;
   mask-image: linear-gradient(black 90%, transparent 100%);
+}
+
+.launch-scene {
+  position: relative;
+  height: 600px;
+}
+
+.reveal .launch-scene h2 {
+  position: absolute;
+  left: 38px;
+  top: 150px;
+  font-size: 2.15em;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+}
+
+.flight {
+  position: absolute;
+  right: 25px;
+  top: -10px;
+  width: 700px;
+  height: 620px;
+  pointer-events: none;
+}
+
+.flight canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#newton .flight, #gravity-turn .flight, #sputnik .flight {
+  right: 0;
+  background: radial-gradient(ellipse closest-side, #040914 50%, transparent);
+}
+
+/* Dim the distant planet behind the orbit diagram. */
+body:has(#newton.present, #gravity-turn.present, #sputnik.present) #sky {
+  mask-image: radial-gradient(circle at 86% 22%, #0002, #000 32%);
+}
+
+.orbit-controls {
+  position: absolute;
+  top: 372px;
+  left: 38px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+#gravity-turn h2 {
+  top: 108px;
+  font-size: 1.95em;
+}
+
+#gravity-turn .orbit-controls { top: 386px; }
+
+.launch-button {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 32px;
+  width: 172px;
+  height: 60px;
+  font: 700 25px var(--r-main-font);
+  color: #04182a;
+  background: #85edff;
+  box-shadow: 0 0 35px #24bbff30;
+}
+
+.launch-button:hover { background: #bcf6ff; }
+.launch-button:active { transform: scale(.97); }
+.launch-button:focus-visible { outline: 3px solid white; outline-offset: 5px; }
+.orbit-progress { display: flex; gap: 9px; }
+.reveal .orbit-progress .fragment {
+  width: 22px;
+  height: 6px;
+  border-radius: 5px;
+  visibility: visible;
+  opacity: 1;
+  background: #374660;
+}
+.reveal .orbit-progress .fragment.visible { background: #85edff; }
+.orbit-status {
+  position: absolute;
+  top: 78px;
+  color: #a8eeff;
+  font-size: 24px;
+}
+
+.reveal #sputnik h2 {
+  top: 44px;
+  font-size: 1.95em;
+}
+.reveal #sputnik .launch-date {
+  position: absolute;
+  left: 38px;
+  top: 207px;
+  margin: 0;
+  color: var(--r-link-color);
+  font-size: 29px;
+}
+#sputnik .orbit-controls { top: 284px; transition: transform .4s ease; }
+#sputnik.deployed .orbit-controls { transform: translateY(223px); }
+#sputnik .launch-site {
+  position: absolute;
+  left: 799px;
+  top: 98px;
+  font-size: 22px;
+  transition: opacity .3s;
+}
+#sputnik .launch-site::before {
+  content: "";
+  position: absolute;
+  width: 32px;
+  top: 50%;
+  right: calc(100% + 7px);
+  border-top: 1px solid #9adcff;
+}
+#sputnik.departed .launch-site { opacity: 0; }
+#sputnik .satellite-card {
+  position: absolute;
+  left: 38px;
+  top: 268px;
+  width: 376px;
+  box-sizing: border-box;
+  padding: 16px 22px 13px;
+  background: linear-gradient(120deg,#112e49f5,#071426fa);
+  border: 1px solid #699fc3;
+  border-radius: 16px;
+  box-shadow: 0 14px 52px #02071599;
+  transform: translateY(12px);
+  opacity: 0;
+  visibility: hidden;
+}
+#sputnik .satellite-card h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 34px;
+  margin: 0 0 10px;
+  letter-spacing: -.035em;
+}
+#sputnik .satellite-card svg { color: #79ebff; }
+#sputnik .satellite-card dl {
+  display: block;
+  margin: 0;
+  font-size: 23px;
+}
+#sputnik .satellite-card dl div {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #78c6f035;
+  line-height: 43px;
+}
+#sputnik .satellite-card dt { color: #b6d0e9; font-weight: 400; }
+#sputnik .satellite-card dd { margin: 0; font-weight: 700; }
+#sputnik .satellite-link {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #a0edff;
+  stroke-width: 1.6;
+  filter: drop-shadow(0 1px 2px #001127);
+  opacity: 0;
+  pointer-events: none;
+}
+#sputnik.deployed .satellite-link,
+#sputnik.deployed .satellite-card {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity .42s .23s, transform .42s .23s;
+}
+@media (prefers-reduced-motion: reduce) {
+  #sputnik * { transition: none !important; }
+}
+
+/* Historical comparison */
+body:has(#lineup.present) #sky {
+  opacity: .44;
+  mask-image: radial-gradient(circle at 86% 22%, #0001, #000 34%);
+}
+.fleet { position: relative; height: 600px; }
+.reveal .fleet h2 {
+  position: absolute;
+  left: 25px;
+  top: 14px;
+  font-size: 53px;
+  letter-spacing: -.055em;
+}
+.fleet canvas, .fleet-grid, .fleet-labels {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.fleet button {
+  font-family: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.fleet-mode {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  display: flex;
+  padding: 4px;
+  background: #0b1d32;
+  border: 1px solid #36516c;
+  border-radius: 32px;
+}
+.fleet-mode button {
+  color: #abc5db;
+  font-size: 19px;
+  font-weight: 700;
+  background: transparent;
+  padding: 8px 18px;
+  border-radius: 27px;
+  border: 0;
+}
+.fleet-mode button[aria-pressed=true] { background: #85edff; color: #07162c; }
+.fleet-grid span {
+  position: absolute;
+  left: 4px;
+  width: 60px;
+  color: #95acc4;
+  font-size: 16px;
+  text-align: right;
+  transform: translateY(-50%);
+}
+.fleet-grid span::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 72px;
+  width: 1000px;
+  border-top: 1px dashed #85c6fb36;
+}
+.fleet-grid span:first-child::after { border-top: 2px solid #81acc6a3; }
+.fleet-labels button {
+  position: absolute;
+  transform: translateX(-50%);
+  width: 124px;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 17px;
+  padding: 10px 0 0;
+  line-height: 1.2;
+}
+.fleet-labels button::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--height) - 25px) 3px 0;
+  border-radius: 10px;
+}
+.fleet-labels button:is(:hover,:focus-visible)::before { background: #80edff10; }
+.fleet-labels button:is(:hover,[aria-expanded=true]) strong { color: #8bfbff; }
+.fleet .year { display: block; color: #81e6ff; margin-bottom: 5px; }
+.fleet .measurement {
+  position: absolute;
+  width: 100%;
+  left: 0;
+  top: calc(-1 * var(--height) - 6px);
+  transform: translateY(-100%);
+  font-size: 17px;
+  font-weight: 600;
+  text-shadow: 0 1px 5px #000;
+}
+.fleet .capacity { display: none; }
+.fleet-labels strong {
+  display: block;
+  margin: auto;
+  max-width: 110px;
+  text-wrap: balance;
+}
+.reveal .fleet-reference {
+  display: none;
+  position: absolute;
+  top: 85px;
+  left: 27px;
+  font-size: 21px;
+  margin: 0;
+  color: #b9d0e4;
+}
+.fleet-reference strong { color: #ffcd88; }
+.payload .fleet-reference { display: block; }
+.payload .fleet .measurement { display: none; }
+.payload .fleet .capacity {
+  position: absolute;
+  top: 85px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 18px;
+  font-weight: 700;
+}
+.capacity b {
+  display: block;
+  margin-bottom: 8px;
+  width: 32px;
+  background: linear-gradient(#80efff,#2fa0cf);
+  border-radius: 0 0 4px 4px;
+  transform-origin: top;
+}
+.fleet-labels button:last-child b { background: repeating-linear-gradient(-45deg,#7fdef5 0 4px,#194667 4px 8px); }
+.fleet-detail {
+  position: absolute;
+  top: 89px;
+  right: 66px;
+  width: 382px;
+  background: linear-gradient(130deg,#112e49,#071426);
+  border: 1px solid #699fc3;
+  border-radius: 16px;
+  padding: 20px 24px;
+  box-shadow: 0 14px 52px #02071599;
+}
+.fleet-detail.on-left { left: 75px; right: auto; }
+.fleet-detail button {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: transparent;
+  color: #b8dbef;
+  border: none;
+  font-size: 30px;
+}
+.reveal .fleet-detail small { display:block; font-size: 18px; color: #80ebff; }
+.reveal .fleet-detail h3 { margin: 6px 0 0; font-size: 35px; }
+.reveal .fleet-detail p { margin: 12px 0 18px; font-size: 21px; line-height: 1.3; }
+.reveal .fleet-detail dl { display:block; margin:0; font-size: 19px; }
+.fleet-detail dl div { display:flex; justify-content:space-between; border-top:1px solid #658aaa55; padding:6px 0; }
+.reveal .fleet-detail dt { font-weight:400; color:#c3d8e9; }
+.reveal .fleet-detail dd { font-weight:700; }
+.fleet footer {
+  position: absolute;
+  top: 520px;
+  left: 26px;
+  right: 58px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #85c6fb45;
+  color: #c0d8ee;
+  font-size: 20px;
+}
+.fleet footer div { max-width: 740px; }
+.fleet .launch-button { height: 48px; width: auto; padding: 0 22px; font-size: 19px; }
+@media (prefers-reduced-motion: no-preference) {
+  .fleet-detail:not([hidden]) { animation: hint-in .42s ease-out; }
+  .payload .capacity b { animation: bar-grow .9s ease-out; }
+  @keyframes bar-grow { from { transform: scaleY(0); } }
 }

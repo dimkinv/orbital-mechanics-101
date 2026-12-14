@@ -8,24 +8,283 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reveal.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/theme/black.css">
   <link rel="stylesheet" href="./theme.css">
+  <link rel="stylesheet" href="./kepler.css">
+  <link rel="stylesheet" href="./elements.css">
 </head>
 <body>
+  <canvas id="sky" aria-hidden="true"></canvas>
   <main class="reveal">
     <div class="slides">
-      <section id="mystery" data-background-color="#030913" data-transition="fade">
-        <div class="opening">
-          <div class="prompt">
-            <h2>What is<br>this?</h2>
-            <p class="fragment" id="answer">The transporter<br>from <i>Star Trek</i></p>
-          </div>
-          <div class="machine" data-prevent-swipe role="img" aria-label="A rotating 3D machine surrounding a human silhouette. Drag to rotate."></div>
-        </div>
-        <aside class="notes">Give the audience time to guess. Advance to reveal the answer. Ask what would happen if you beamed someone straight up to the altitude of a satellite. What would keep them in orbit?</aside>
-      </section>
-
       <section id="title">
         <h1>Orbital<br>Mechanics 101</h1>
         <p>How do you stay in orbit once you get there?</p>
+      </section>
+
+      <section id="mystery" data-transition="fade-in none-out">
+        <div class="opening">
+          <div class="prompt">
+            <h2>What is<br>this?</h2>
+          </div>
+          <div class="machine" data-prevent-swipe role="img" aria-label="A machine with two circular platforms and two rails. Drag to rotate."></div>
+        </div>
+        <aside class="notes">Give the audience time to guess. Drag to show the other side, then advance for a closer look inside.</aside>
+      </section>
+
+      <section id="inside" data-transition="none-in fade-out">
+        <div class="opening">
+          <div class="prompt">
+            <h2>Does this<br>help?</h2>
+            <p class="fragment" id="answer">The transporter<br>from <i>Star Trek</i></p>
+          </div>
+        </div>
+        <aside class="notes">Invite another guess while the parts are separated. Advance to reassemble the machine and reveal the answer. That’s science fiction. Until we have a transporter, we’ll have to do it the classical way.</aside>
+      </section>
+
+      <section id="launch">
+        <div class="launch-scene">
+          <h2>The classical<br>way</h2>
+          <div class="flight" role="img" aria-label="A rocket standing on a small Earth."></div>
+          <span class="fragment" id="liftoff" aria-hidden="true"></span>
+        </div>
+        <aside class="notes">I used to think rockets went straight up into space. Advance to launch. Pause when the engine cuts out. I pictured the rocket just hanging there, as if gravity had switched off. What do you think would actually happen?</aside>
+      </section>
+
+      <section id="newton">
+        <div class="launch-scene">
+          <h2>Newton’s<br>cannonball</h2>
+          <div class="flight" role="img" aria-label="Newton’s thought experiment. A cannon sits on a hill above Earth."></div>
+          <div class="orbit-controls" data-prevent-swipe>
+            <button type="button" id="next-ball" class="launch-button">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M6 3 21 12 6 21Z"/></svg>
+              <span>Launch</span>
+            </button>
+            <div class="orbit-progress" aria-hidden="true">
+              <i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i>
+            </div>
+            <span class="orbit-status" role="status"></span>
+          </div>
+        </div>
+        <aside class="notes">Imagine Earth without an atmosphere. Each click sends the ball sideways faster. Compare where the first three paths meet Earth. Before the fourth, ask what would happen if Earth curved away as fast as the ball fell. In orbit it’s still falling. The hill and paths are exaggerated for clarity.</aside>
+      </section>
+
+      <section id="gravity-turn">
+        <div class="launch-scene">
+          <h2>The<br>Complicated<br>Truth</h2>
+          <div class="flight" role="img" aria-label="A rocket standing on a small Earth."></div>
+          <div class="orbit-controls" data-prevent-swipe>
+            <button type="button" class="launch-button">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M6 3 21 12 6 21Z"/></svg>
+              <span>Launch</span>
+            </button>
+          </div>
+          <span class="fragment" aria-hidden="true"></span>
+        </div>
+        <aside class="notes">Click Launch. Watch the rocket start vertically, then tip toward the horizon. During the gravity turn, the flight path bends as the rocket gains sideways speed. Once the engine cuts out, gravity keeps bending its path around Earth. The gold line shows the climb and the blue line shows the orbit. Distances and timing are exaggerated.</aside>
+      </section>
+
+      <section id="sputnik">
+        <div class="launch-scene">
+          <h2>How it all<br>began</h2>
+          <p class="launch-date">4 October 1957</p>
+          <div class="flight" role="img" aria-label="A rocket at Baikonur in the USSR."></div>
+          <div class="launch-site">Baikonur, USSR</div>
+          <svg class="satellite-link" viewBox="0 0 1100 600" aria-hidden="true">
+            <path></path>
+            <circle cx="0" cy="0" r="23"></circle>
+          </svg>
+          <div class="satellite-card" aria-live="polite">
+            <h3>Sputnik 1
+              <svg viewBox="0 0 44 32" width="44" height="32" aria-hidden="true">
+                <circle cx="22" cy="16" r="3" fill="currentColor"/>
+                <path d="M15 9a10 10 0 0 0 0 14 M29 9a10 10 0 0 1 0 14 M10 4a17 17 0 0 0 0 24 M34 4a17 17 0 0 1 0 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </h3>
+            <dl>
+              <div><dt>Mass</dt><dd>83.6 kg</dd></div>
+              <div><dt>Sphere diameter</dt><dd>58 cm</dd></div>
+              <div><dt>Time in orbit</dt><dd>92 days</dd></div>
+            </dl>
+          </div>
+          <div class="orbit-controls" data-prevent-swipe>
+            <button type="button" class="launch-button">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M6 3 21 12 6 21Z"/></svg>
+              <span>Launch</span>
+            </button>
+          </div>
+          <span class="fragment" aria-hidden="true"></span>
+        </div>
+        <aside class="notes">The Soviet Union launched the first artificial Earth satellite from what is now Baikonur Cosmodrome in Kazakhstan. Click Launch. Sputnik’s four antennas broadcast a radio signal until 26 October. The satellite kept orbiting until it reentered on 4 January 1958, about 92 days after launch. The satellite is enlarged and the separation and orbit are schematic.
+          Sources: https://www.nasa.gov/wp-content/uploads/static/history/sputnik/index.html
+          https://www.nasa.gov/history/65-years-ago-sputnik-ushers-in-the-space-age/
+        </aside>
+      </section>
+
+      <section id="lineup">
+        <div class="fleet">
+          <h2>We’ve Come a Long Way</h2>
+          <p class="fleet-reference">Sputnik 1 weighed <strong>83.6 kg</strong></p>
+          <div class="fleet-mode" role="group" aria-label="Compare vehicles by">
+            <button type="button" aria-pressed="true">Height</button>
+            <button type="button" aria-pressed="false">LEO payload</button>
+          </div>
+          <div class="fleet-grid" aria-hidden="true"></div>
+          <canvas width="1100" height="600" aria-hidden="true"></canvas>
+          <div class="fleet-labels"></div>
+          <div class="fleet-detail" hidden>
+            <button type="button" aria-label="Close details">×</button>
+            <small></small>
+            <h3></h3>
+            <p></p>
+            <dl></dl>
+          </div>
+          <footer>
+            <div aria-live="polite"></div>
+            <button type="button" class="launch-button">Next rocket →</button>
+          </footer>
+          <div class="fleet-steps" aria-hidden="true">
+            <i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i>
+            <i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i>
+          </div>
+        </div>
+        <aside class="notes">Begin with Sputnik’s 83.6 kg sphere. Advance one vehicle at a time. Watch the scale change when Saturn V arrives. Select a vehicle to see its figures. The dates mark the milestones described, and vehicle specifications are representative. The final comparison shows approximate payload capacity to low Earth orbit, which varies with configuration, altitude and inclination. Starship’s figure is a design target. See LINEUP.md for sources.</aside>
+      </section>
+
+      <section class="kepler" id="kepler">
+        <div class="lesson">
+          <div class="biography">
+            <svg class="notebook" viewBox="0 0 220 170" aria-hidden="true">
+              <g fill="none" stroke="currentColor" transform="rotate(-20 110 90)">
+                <ellipse cx="110" cy="90" rx="99" ry="56"/>
+                <ellipse cx="110" cy="90" rx="99" ry="57" transform="rotate(2 110 90)"/>
+                <path d="M0 90h220M110 17v142M29 90 125 35 192 90 136 144Z"/>
+                <circle cx="29" cy="90" r="5"/><circle cx="192" cy="90" r="3"/>
+              </g>
+              <text x="40" y="32">a² − b² = c²</text>
+              <text x="115" y="160">π · a · b</text>
+            </svg>
+            <div class="engraving"><img src="./kepler.png" alt="Portrait of Johannes Kepler"></div>
+            <div class="kicker">Johannes Kepler · 1571–1630</div>
+            <h2>The man who<br>figured it out</h2>
+            <p class="k-question">Could a perfect circle explain the path of Mars?</p>
+            <button class="k-action">Plot observations</button>
+          </div>
+          <span class="fragment"></span><span class="fragment"></span>
+        </div>
+        <aside class="notes">Rewind four centuries. Kepler worked with Tycho Brahe’s observations of Mars. Plot the points, then try a circular orbit. Where does the circle miss? The dots are a schematic reconstruction with an exaggerated eccentricity. Earth mode is a modern analogy. Source https://science.nasa.gov/solar-system/orbits-and-keplers-laws/</aside>
+      </section>
+
+      <section class="kepler" id="ellipses">
+        <div class="lesson">
+          <div class="k-content">
+            <div class="kicker">Kepler’s first law</div>
+            <h2>The law of<br>ellipses</h2>
+            <label class="ecc-label" for="ecc">Eccentricity <output for="ecc">0.000</output></label>
+            <input type="range" id="ecc" min="0" max="0.9" step="0.001" value="0" data-prevent-swipe>
+            <div class="presets"><button>Circle</button><button>Earth</button><button>Stretched</button></div>
+            <button class="k-action">Reveal law</button>
+            <p class="fragment law-copy"></p>
+          </div>
+        </div>
+        <aside class="notes">Start with a circle. Try Earth’s orbital eccentricity, then stretch the ellipse. The two foci separate. One holds the central body. The Earth preset changes the shape only. Try the same shape with a satellite.</aside>
+      </section>
+
+      <section class="kepler" id="areas">
+        <div class="lesson">
+          <div class="k-content">
+            <div class="kicker">Kepler’s second law</div>
+            <h2>The law of<br>equal areas</h2>
+            <div class="k-playback">
+              <button id="k-pause">Pause</button>
+              <button id="k-speed" aria-label="Change simulation speed">1×</button>
+              <button id="k-vectors" aria-pressed="false">Velocity</button>
+            </div>
+            <button class="k-action">Sweep near</button>
+            <div class="areas-readout"><div class="fragment near">Near <span></span></div><div class="fragment far">Far <span></span></div></div>
+            <p class="fragment law-copy">Equal time. Equal area.<br>Different speeds.</p>
+          </div>
+        </div>
+        <aside class="notes">Sweep one tenth of the period near the central body, then the same time far away. Ask which area is larger. Compare the values, then turn on velocity. For a clear demonstration, a nearly circular starting orbit opens here as a more eccentric ellipse. Area equals πab times the fraction of a period.</aside>
+      </section>
+
+      <section class="kepler" id="harmonies">
+        <div class="lesson">
+          <div class="k-content">
+            <div class="kicker">Kepler’s third law</div>
+            <h2>Which orbit<br>wins?</h2>
+            <table class="race-data">
+              <thead><tr><th>Radius</th><th>Period</th><th>Laps</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <div class="race-controls"><button class="k-action">Start race</button><button id="race-reset">Reset</button></div>
+            <div class="fragment equation" data-fragment-index="1">T² ∝ a³<p>Period squared is proportional to the cube of the semi-major axis.</p></div>
+          </div>
+          <span class="fragment" data-fragment-index="0"></span>
+        </div>
+        <aside class="notes">The law of harmonies. Start aligned. Stop when the outer object completes one lap. The inner one completes eight at the default radii. Reveal the relationship. Drag any orbit and repeat. These are circular orbits, so the radius equals the semi-major axis. All three orbit the same central body. Source https://ssd.jpl.nasa.gov/astro_par.html</aside>
+      </section>
+
+      <section class="elements" id="apsides">
+        <div class="element-lesson">
+          <div class="element-copy">
+            <h2>Key orbital<br>elements</h2>
+            <dl class="readings">
+              <div><dt>Altitude</dt><dd></dd></div>
+              <div><dt>Speed</dt><dd></dd></div>
+              <div><dt>Period</dt><dd></dd></div>
+              <div><dt>Eccentricity</dt><dd></dd></div>
+            </dl>
+            <div class="element-row">
+              <button class="launch-button" id="apsis-next">Find periapsis</button>
+              <button class="minor" id="apsis-reset">Reset</button>
+            </div>
+            <div class="element-row">
+              <button class="minor" id="apsis-play">Pause</button>
+              <button class="minor" id="apsis-vector" aria-pressed="false">Velocity arrows</button>
+            </div>
+          </div>
+          <div class="element-view" data-prevent-swipe>
+            <div class="apsis-label peri"><strong>Periapsis</strong><span>Closest · Fastest</span><output></output></div>
+            <div class="apsis-label apo"><strong>Apoapsis</strong><span>Farthest · Slowest</span><output></output></div>
+            <button class="grip peri" aria-label="Periapsis altitude" role="slider" hidden></button>
+            <button class="grip apo" aria-label="Apoapsis altitude" role="slider" hidden></button>
+            <p class="element-hint"></p>
+          </div>
+          <i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i>
+        </div>
+        <aside class="notes">Ask where the satellite moves fastest. Advance to pause at periapsis, then apoapsis. Compare the two velocity arrows. Advance to edit the orbit. Drag either endpoint or use its arrow keys. Circularize holds the semi-major axis constant. What happens to the period? In a circle, every point is equally close. This illustrates a family of orbits, not a maneuver. Altitude is measured from a spherical Earth.</aside>
+      </section>
+
+      <section class="elements" id="inclination">
+        <div class="element-lesson">
+          <div class="element-copy">
+            <h2>Inclination</h2>
+            <p>The angle between the orbital plane and Earth’s equator.</p>
+            <label for="tilt">Inclination <output for="tilt">51.6°</output></label>
+            <input type="range" id="tilt" min="0" max="180" step="0.1" value="51.6" data-prevent-swipe>
+            <div class="tilt-presets">
+              <button class="minor" data-tilt="0">Equatorial · 0°</button>
+              <button class="minor" data-tilt="51.6">ISS · 51.6°</button>
+              <button class="minor" data-tilt="90">Polar · 90°</button>
+              <button class="minor" data-tilt="98">Sun-sync · 98°</button>
+              <button class="minor" data-tilt="180">Retrograde · 180°</button>
+            </div>
+            <div class="element-row">
+              <button class="launch-button" id="track" aria-pressed="false">Show ground track</button>
+              <button class="minor" id="tilt-play">Pause</button>
+            </div>
+            <div class="element-row">
+              <button class="minor" id="tilt-speed">1× speed</button>
+              <button class="minor" id="tilt-reset">Reset view</button>
+            </div>
+          </div>
+          <div class="element-view" data-prevent-swipe>
+            <div class="plane-key"><span>Equator</span><span>Orbit</span><span hidden>Ground track</span></div>
+            <output class="angle-tag"></output>
+            <p class="element-hint">Drag to rotate the view</p>
+          </div>
+          <i class="fragment"></i>
+        </div>
+        <aside class="notes">Drag the scene to view both planes. The presets illustrate inclinations only. The ISS and Sun-synchronous examples are approximate. The model uses a circular orbit at 550 km and exaggerates its height for visibility. It omits precession. Show the ground track and increase the speed. Which inclination passes over both poles? Compare 0° and 180° to see the direction reverse.</aside>
       </section>
 
       <section id="outline">
@@ -52,6 +311,16 @@
       transition: 'fade'
     });
   </script>
+  <script src="./vendor/three-0.180.0.js"></script>
+  <script src="./sky.js"></script>
   <script src="./beam.js"></script>
+  <script src="./vendor/earth-land.js"></script>
+  <script src="./earth.js"></script>
+  <script src="./sputnik.js"></script>
+  <script src="./launch.js"></script>
+  <script src="./newton.js"></script>
+  <script src="./lineup.js"></script>
+  <script src="./kepler.js"></script>
+  <script src="./elements.js"></script>
 </body>
 </html>
