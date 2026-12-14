@@ -1,7 +1,7 @@
 # Orbital Mechanics 101
 
-The opening question uses the cutaway from slide 2 of the original Orbital
-Mechanics 101 presentation. Advance once to reveal the answer and the
+The opening slide features a live Three.js model. Drag to rotate it.
+Advance once to reveal the answer and the
 Three.js beam, then advance again for the title. Press S for speaker notes.
 
 Add slides as

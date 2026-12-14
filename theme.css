@@ -31,42 +31,45 @@
 
 .opening {
   display: grid;
-  grid-template-columns: 350px 750px;
+  grid-template-columns: 370px 730px;
   align-items: center;
+  height: 600px;
+}
+
+.prompt {
+  padding-left: 38px;
+  position: relative;
+  z-index: 1;
 }
 
 .reveal .prompt h2 {
-  font-size: 2.15em;
+  font-size: 2.4em;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
 }
 
 .reveal #answer {
-  color: var(--r-link-color);
-  font-size: 0.86em;
+  color: #83f3ff;
+  font-size: 0.83em;
   line-height: 1.2;
 }
 
-/* Frame the drawing within the original 1600 × 900 slide. */
-.cutaway {
-  position: relative;
-  overflow: hidden;
-  height: 540px;
+.machine {
+  width: 800px;
+  height: 620px;
+  margin: -10px 0 -10px -70px;
+  background: radial-gradient(ellipse closest-side, #103554 0%, #081a30 60%, transparent);
+  cursor: grab;
+  touch-action: none;
 }
 
-.reveal .cutaway img {
-  position: absolute;
-  width: 1080px;
-  max-width: none;
-  max-height: none;
-  margin: 0;
-  left: -148px;
-  top: -34px;
+.machine:active {
+  cursor: grabbing;
 }
 
-.cutaway canvas {
-  position: absolute;
-  left: 405px;
-  top: 102px;
-  width: 84px;
-  height: 164px;
-  pointer-events: none;
+.machine canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  mask-image: linear-gradient(black 90%, transparent 100%);
 }
