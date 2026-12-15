@@ -10,6 +10,10 @@
   <link rel="stylesheet" href="./theme.css">
   <link rel="stylesheet" href="./kepler.css">
   <link rel="stylesheet" href="./elements.css">
+  <link rel="stylesheet" href="./engines.css">
+  <link rel="stylesheet" href="./equation.css">
+  <link rel="stylesheet" href="./launch-history.css">
+  <link rel="stylesheet" href="./entities.css">
 </head>
 <body>
   <canvas id="sky" aria-hidden="true"></canvas>
@@ -287,15 +291,326 @@
         <aside class="notes">Drag the scene to view both planes. The presets illustrate inclinations only. The ISS and Sun-synchronous examples are approximate. The model uses a circular orbit at 550 km and exaggerates its height for visibility. It omits precession. Show the ground track and increase the speed. Which inclination passes over both poles? Compare 0° and 180° to see the direction reverse.</aside>
       </section>
 
-      <section id="outline">
-        <h2>Presentation outline</h2>
-        <ol>
-          <li>Sputnik and Newton’s cannonball</li>
-          <li>Launch trajectories and gravity turns</li>
-          <li>Kepler’s laws of planetary motion</li>
-          <li>Orbital elements and common Earth orbits</li>
-          <li>Orbital mechanics demo</li>
-        </ol>
+      <section id="orbits" class="elements">
+        <div class="element-lesson">
+          <h2>Which orbit fits the mission?</h2>
+          <div class="mission-list" role="group" aria-label="Choose a mission">
+            <button><strong>LEO</strong>Space stations</button>
+            <button><strong>Polar</strong>Weather forecasts</button>
+            <button><strong>MEO</strong>GPS navigation</button>
+            <button><strong>GEO</strong>Satellite TV</button>
+            <button><strong>Molniya</strong>Arctic communications</button>
+          </div>
+          <div class="mission-copy" aria-live="polite">
+            <h3></h3>
+            <p></p>
+          </div>
+          <div class="mission-view" data-prevent-swipe role="img"></div>
+          <div class="mission-controls">
+            <button class="minor" id="orbit-follow" hidden>Follow Earth</button>
+            <button class="minor" id="orbit-play">Pause</button>
+          </div>
+          <div class="mission-stats">
+            <div>Example altitude<output></output></div>
+            <div>Orbital period<output></output></div>
+          </div>
+          <i class="fragment"></i><i class="fragment"></i><i class="fragment"></i><i class="fragment"></i>
+        </div>
+        <aside class="notes">
+          Ask the class to pick an orbit for each mission. Click a row or advance to change examples. Drag the globe to rotate it.
+          LEO and MEO describe altitude. Polar describes tilt, so NOAA-20 is both near-polar and in LEO. It is also Sun-synchronous, which helps it observe each region under similar lighting.
+          Contrast NOAA-20’s global passes with GOES weather satellites, which watch a single region from GEO.
+          GPS receivers use signals from several satellites. The diagram illustrates the basic 24 GPS slots in six planes.
+          Geosynchronous means one orbit per Earth rotation. To stay over a single point, a satellite also needs a circular equatorial orbit in the direction Earth spins. Try Follow Earth.
+          Why is an equatorial satellite hard to see from the Arctic? Recall Kepler’s second law and watch how long a Molniya satellite spends near its northern apoapsis.
+          Altitudes and periods are approximate. Sizes and playback speeds vary between examples. The paths are illustrative.
+          Sources include <a href="https://www.esa.int/Enabling_Support/Space_Transportation/Types_of_orbits">ESA</a>,
+          <a href="https://science.nasa.gov/earth/earth-observatory/catalog-of-earth-satellite-orbits/">NASA</a>,
+          <a href="https://www.gps.gov/space-segment">GPS.gov</a>,
+          <a href="https://www.nesdis.noaa.gov/our-satellites/currently-flying/joint-polar-satellite-system">NOAA</a>
+          and <a href="https://space.oscar.wmo.int/satellites/view/noaa_20">WMO</a>.
+        </aside>
+      </section>
+
+      <section class="elements" id="directions">
+        <div class="element-lesson">
+          <h2>Prograde vs. retrograde</h2>
+          <div class="direction-scene" role="img" aria-label="Two launches from the equator. White arrows show Earth spinning east. The blue satellite flies with the spin and the orange satellite flies against it."></div>
+          <div class="direction-side east">
+            <h3>Prograde</h3>
+            <p>East with Earth’s spin</p>
+            <strong>465 m/s east on the pad</strong>
+          </div>
+          <div class="direction-side west">
+            <h3>Retrograde</h3>
+            <p>West against Earth’s spin</p>
+            <strong>465 m/s east on the pad</strong>
+          </div>
+          <div class="direction-controls">
+            <button class="launch-button" id="direction-next">Launch both</button>
+            <button class="minor" id="direction-play" hidden>Pause</button>
+          </div>
+          <p class="direction-summary" aria-live="polite">Both rockets start at the equator. Which launch needs more fuel?</p>
+          <i class="fragment"></i><i class="fragment"></i>
+        </div>
+        <aside class="notes">
+          The white arrows show the spin of Earth as seen from above the Southern Hemisphere. Ask which launch will need more fuel for the same payload and orbital altitude.
+          On the equator, both rockets are already moving east at about 465 m/s. For an ideal horizontal comparison, subtract 465 m/s from the target speed going east and add it going west. That gives a difference of about 930 m/s. Real ascents also depend on trajectory, gravity and drag. Both satellites finish with the same orbital speed in opposite directions.
+          Advance again for a separate example. Landsat 8 uses a near-polar, slightly retrograde orbit. Earth’s equatorial bulge slowly turns the orbital plane, allowing observations at a consistent local solar time. The 930 m/s comparison applies only to the earlier equatorial example.
+          Sizes, time and paths are illustrative. The change of orbit shows a new mission, not a maneuver.
+          See NASA’s <a href="https://science.nasa.gov/learn/basics-of-space-flight/chapter14-1/">launch guide</a>,
+          <a href="https://science.nasa.gov/learn/basics-of-space-flight/chapter5-1/">orbit definitions</a>
+          and <a href="https://science.nasa.gov/mission/landsat-8/">Landsat 8 mission</a>.
+        </aside>
+      </section>
+
+      <section class="elements" id="palmahim">
+        <div class="element-lesson">
+          <div class="element-copy">
+            <h2>Why does Israel<br>launch west?</h2>
+            <p>Israel’s Ofeq military satellites lift off from Palmahim on the Mediterranean coast.</p>
+            <div class="element-row">
+              <button class="launch-button" id="palmahim-launch">Launch</button>
+              <button class="minor" id="palmahim-play" hidden>Pause</button>
+              <button class="minor" id="palmahim-reset" hidden>Reset</button>
+            </div>
+            <div class="palmahim-answer" aria-live="polite" hidden>
+              <h3>Retrograde orbit</h3>
+              <p>Flying west over the sea avoids neighboring countries’ airspace but uses more fuel.</p>
+            </div>
+          </div>
+          <div class="element-view" role="img" aria-label="A fixed view of Earth with Palmahim marked on Israel’s Mediterranean coast.">
+            <svg viewBox="0 0 700 620" aria-hidden="true">
+              <path fill="none" stroke="#ffcd86" stroke-width="2"/>
+              <circle r="9" fill="#06142b" stroke="#ffcd86" stroke-width="2"/>
+              <circle r="4" fill="#ffbc60"/>
+            </svg>
+            <span class="coast-label">Palmahim, Israel</span>
+          </div>
+          <i class="fragment"></i>
+        </div>
+        <aside class="notes">
+          Ask students to find the Mediterranean and predict which way the rocket will fly. What would lie east of the launch site?
+          Advance to launch. The camera holds Israel in view. The satellite separates and travels west, against Earth’s spin.
+          Compare this with Landsat 8. Here the geography of the launch site explains the choice of direction.
+          The vehicles, flight path, timing and scale are illustrative. The faint arc marks the far side of the orbit.
+          Sources include the <a href="https://e.space.gov.il/node/131072">Israel Space Agency’s explanation of westward launches</a>
+          and the <a href="https://www.mod.gov.il/en/press-releases/press-room/israel-mod-and-iai-successfully-launch-ofek-19-satellite-entering-its-orbit-in-space">Ofeq launch announcement</a>.
+          Earth imagery by <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography/">NASA Earth Observatory, Blue Marble Next Generation</a>.
+        </aside>
+      </section>
+
+      <section class="elements" id="engines">
+        <div class="element-lesson">
+          <div class="element-copy">
+            <h2>Thrust and<br>specific impulse</h2>
+            <div class="engine-lesson">
+              <div class="engine-definitions">
+                <h3>Thrust <span>F</span></h3>
+                <p>The force an engine produces at any instant, measured in newtons.</p>
+                <h3>Specific impulse <span>I<sub>sp</sub></span></h3>
+                <p>We measure I<sub>sp</sub> in seconds. A higher value means more total push per kilogram of propellant.</p>
+              </div>
+              <div class="engine-result" hidden>
+                <h3>One kilogram each</h3>
+                <p>The Shuttle engine delivers a powerful burst. The ion engine pushes gently for days.</p>
+                <strong></strong>
+                <p>as much total impulse from the ion engine for the same propellant mass.</p>
+              </div>
+            </div>
+            <div class="element-row">
+              <button class="launch-button" id="engine-next">Fire both engines</button>
+              <button class="minor" id="engine-reset" hidden>Reset</button>
+            </div>
+          </div>
+          <div class="engine-visual">
+            <div class="engine-scene" role="img" aria-label="A chemical rocket engine and an ion thruster shown side by side."></div>
+            <div class="engine-names">
+              <h3>Space Shuttle<span>Main engine · Chemical</span></h3>
+              <h3>Deep Space 1<span>NSTAR · Ion</span></h3>
+            </div>
+            <p class="engine-equation">Total impulse = thrust × burn time</p>
+            <div class="engine-data" aria-live="polite">
+              <p class="engine-question">Which engine pushes harder?</p>
+              <div class="engine-readout" hidden><span></span><output></output><output></output></div>
+              <div class="engine-readout" hidden><span></span><output></output><output></output></div>
+            </div>
+          </div>
+          <i class="fragment"></i><i class="fragment"></i><i class="fragment"></i>
+        </div>
+        <aside class="notes">
+          Ask which engine pushes harder, then fire both. One Shuttle main engine produces far more force, which matters at liftoff. An ion engine can push for a long time in space using electricity and very little xenon.
+          Ask which gets more impulse from each kilogram. Impulse is force accumulated over time. For constant thrust, impulse equals thrust times burn time. Specific impulse is total impulse divided by the propellant’s weight under standard Earth gravity. That is why its unit is seconds. It does not tell you how long the engine fires.
+          Try one kilogram each. These are idealized vacuum figures at constant thrust, ignoring startup and shutdown. Both models and plumes are illustrative. Propellant mass includes the Shuttle engine’s fuel and oxidizer. The ion engine also needs electrical power.
+          Sources include NASA’s <a href="https://science.nasa.gov/learn/basics-of-space-flight/chapter3-2/">specific impulse explanation</a>,
+          <a href="https://www.nasa.gov/history/rogersrep/v2appk.htm">Space Shuttle engine ratings</a>,
+          <a href="https://science.nasa.gov/mission/deep-space-1/">Deep Space 1 overview</a> and
+          <a href="https://ntrs.nasa.gov/api/citations/20040033933/downloads/20040033933.pdf">NSTAR performance figures</a>.
+        </aside>
+      </section>
+
+      <section class="elements" id="rocket-equation">
+        <div class="element-lesson">
+          <h2>The tyranny of the rocket equation</h2>
+          <div class="rocket-formula" aria-label="Delta v equals specific impulse times standard gravity times the natural log of full mass divided by final mass">
+            Δv = I<sub>sp</sub> g₀ ln<span>(</span><span class="mass-ratio"><span>Full mass</span><span>Final mass</span></span><span>)</span>
+          </div>
+          <div class="element-copy">
+            <h3>Falcon 9 launch experiment</h3>
+            <p class="engine-spec">9 Merlin 1Ds · 7,607 kN · I<sub>sp</sub> 282 s<br>1 Merlin Vacuum · 981 kN · I<sub>sp</sub> 348 s</p>
+            <label for="payload-mass">Payload mass <output for="payload-mass"></output></label>
+            <input data-prevent-swipe id="payload-mass" type="range" min="0" max="35" step="0.5" value="12">
+            <label for="propellant-mass">Fuel + oxidizer <output for="propellant-mass"></output></label>
+            <input data-prevent-swipe id="propellant-mass" type="range" min="0" max="515" step="1" value="475">
+            <label for="earth-gravity">Earth’s gravity <output for="earth-gravity"></output></label>
+            <input data-prevent-swipe id="earth-gravity" type="range" min="0.1" max="2" step="0.05" value="1">
+            <div class="element-row">
+              <button class="launch-button" id="run-flight">Run simulation</button>
+              <button class="minor" id="pause-flight" hidden>Pause</button>
+              <button class="minor" id="equation-reset">Reset</button>
+            </div>
+          </div>
+          <div class="flight-experiment" role="img" aria-label="Rocket on Earth with a dashed target orbit"></div>
+          <div class="tank-gauge" hidden>
+            <span>Propellant left</span><output></output>
+            <div><i></i></div>
+          </div>
+          <div class="flight-report" role="status">
+            <h3></h3>
+            <p></p>
+          </div>
+          <div class="flight-metrics">
+            <div>Launch mass<output></output></div>
+            <div>Thrust / weight<output></output></div>
+            <div>Available Δv<output></output></div>
+            <div>Target Δv<output></output></div>
+          </div>
+          <i class="fragment"></i>
+        </div>
+        <aside class="notes">
+          Predict the outcome, then run the simulation. Try 12 t of payload at 1 g with 150 t of propellant, then 475 t. Keep 475 t and increase gravity to 1.7 g. At 1.5 g, compare 475 t and 515 t. Even fuel has weight.
+          The first stage has nine Merlin 1D engines. The upper stage has one Merlin Vacuum. Isp figures are approximate. The rocket sheds the first stage after it burns through its share of propellant. Payload includes everything carried to orbit above the second stage.
+          The rocket must produce more thrust than its initial weight. If it clears the pad, compare the stages’ combined ideal Δv to the estimated cost of a 400 km orbit. The gravity slider changes Earth’s mass at fixed radius. Standard gravity in the Isp conversion remains constant.
+          This is a classroom budget model with schematic paths and compressed time. It assumes fixed hardware, simplified stage performance, no recovery reserve and an approximate ascent loss allowance. See README for the assumptions and starter experiments.
+          Sources include <a href="https://www.spacex.com/vehicles/falcon-9/">SpaceX Falcon 9</a>,
+          <a href="https://www.nasa.gov/commercial-crew-program-press-kit/">NASA Commercial Crew</a>,
+          <a href="https://sma.nasa.gov/LaunchVehicle/assets/spacex-falcon-9-v1.2-data-sheet.pdf">Merlin estimates</a>,
+          and <a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation/">NASA Glenn’s rocket equation</a>.
+        </aside>
+      </section>
+
+      <section id="demo-time" data-background-image="./demo-launch.png" data-background-position="64% top">
+        <h2>Demo Time</h2>
+        <p>Let’s build and launch a rocket.</p>
+      </section>
+
+      <section id="launch-history">
+        <div class="history-slide">
+          <h2>30 years of orbital launches</h2>
+          <p class="history-trend">The world made <strong>4.3 times</strong> as many attempts in 2025 as in 1996.</p>
+          <div class="history-detail">
+            <div><strong></strong> <span></span></div>
+            <span class="history-reached"></span>
+            <span class="history-missed"></span>
+          </div>
+          <div class="history-axis">Worldwide launch attempts per year</div>
+          <div class="history-graph" data-prevent-swipe role="slider" tabindex="0"
+            aria-label="Worldwide orbital launch attempts by year" aria-valuemin="1996"
+            aria-valuemax="2025" aria-valuenow="2025"></div>
+          <a class="history-source" href="https://planet4589.org/space/stats/launches.html" target="_blank" rel="noopener">Source · Jonathan McDowell, Jonathan’s Space Report</a>
+        </div>
+        <aside class="notes">
+          Ask the class when the launch rate started to climb. Point to a bar or tap it to see the count for that year.
+          In 1996 there were 77 attempts, roughly one every five days. In 2025 there were 329, about one every 27 hours.
+          Each launch counts once, even if it carries many satellites. Reaching orbit does not guarantee that the payload reached its intended orbit or that the mission succeeded.
+          The chart uses the worldwide totals from Jonathan McDowell’s tables of
+          <a href="https://planet4589.org/space/stats/out/tab1a.txt">orbital launch attempts</a>,
+          <a href="https://planet4589.org/space/stats/out/tab1b.txt">launches reaching orbit</a>
+          and <a href="https://planet4589.org/space/stats/out/tab1c.txt">failures to orbit</a>.
+          Only complete calendar years are shown.
+        </aside>
+      </section>
+
+      <section id="entities" class="elements">
+        <div class="element-lesson">
+          <div class="element-copy">
+            <h2>Entities<br>in space</h2>
+            <div class="population" role="group" aria-label="Objects in Earth orbit">
+              <button type="button" aria-pressed="false" data-layer="active">
+                <strong>???</strong>Active satellites
+              </button>
+              <button type="button" aria-pressed="false" data-layer="tracked">
+                <strong>???</strong>Tracked debris
+                <span>Includes defunct satellites</span>
+              </button>
+              <button type="button" aria-pressed="false" data-layer="small">
+                <strong>???</strong>Small debris · 1–10 cm
+              </button>
+            </div>
+            <div class="population-controls">
+              <button type="button" class="minor">Pause</button>
+              <output aria-live="polite"></output>
+            </div>
+            <a href="https://sdup.esoc.esa.int/discosweb/statistics/" target="_blank" rel="noopener">ESA estimates · November 2026</a>
+          </div>
+          <div class="element-view" data-prevent-swipe role="img" aria-label="Earth and simulated objects in orbit. Drag to rotate and scroll to zoom."></div>
+          <div class="population-caption">Simulated orbits · Drag to rotate · Scroll to zoom</div>
+        </div>
+        <aside class="notes">
+          Ask the class to guess how many working satellites orbit Earth, then reveal the count.
+          Ask how many objects would be left if we removed every working satellite.
+          Reveal tracked debris, including defunct satellites, spent rocket stages and fragments.
+          Then add the small fragments. Each dot represents one object. Sizes are exaggerated,
+          distances are compressed and the orbits are illustrative.
+          <a href="https://sdup.esoc.esa.int/discosweb/statistics/">ESA, 17 November 2026</a>
+          reports about 47,600 tracked objects, including about 15,700 working satellites.
+          Subtracting those gives roughly 31,900 tracked debris objects.
+          The 1.5 million pieces larger than 1 cm and up to 10 cm come from ESA’s February 2026
+          MASTER-8 model. Some small pieces can also be tracked, so the point count is not a
+          census of unique objects. The estimated 230 million pieces between 1 mm and 1 cm are omitted.
+        </aside>
+      </section>
+
+      <section id="thank-you" data-background-image="./orbital-sunrise.png" data-background-position="center 65%">
+        <div class="closing-scene">
+          <svg viewBox="0 0 1100 600" aria-hidden="true">
+            <defs>
+              <linearGradient id="closing-ring" x2="0" y2="1">
+                <stop stop-color="#71bcff" stop-opacity=".22"/>
+                <stop offset=".7" stop-color="#70dfff" stop-opacity=".72"/>
+                <stop offset="1" stop-color="#fbe4b3" stop-opacity=".9"/>
+              </linearGradient>
+              <linearGradient id="closing-trail" x2="0" y2="1">
+                <stop stop-color="#39bfff" stop-opacity="0"/>
+                <stop offset=".8" stop-color="#7cecff"/>
+                <stop offset="1" stop-color="white"/>
+              </linearGradient>
+              <radialGradient id="closing-glow">
+                <stop stop-color="white"/>
+                <stop offset=".14" stop-color="#a7edff" stop-opacity=".95"/>
+                <stop offset=".36" stop-color="#35bbff" stop-opacity=".48"/>
+                <stop offset="1" stop-color="#128bff" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <g transform="translate(550 207) rotate(-7)">
+              <ellipse rx="440" ry="132" stroke="url(#closing-ring)" stroke-width="1.4" fill="none"/>
+              <g transform="scale(1 .3)">
+                <g class="closing-orbit">
+                  <path d="M 311 -311 A 440 440 0 0 1 440 0" fill="none" stroke="url(#closing-trail)" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+                  <g transform="translate(440 0)">
+                    <g class="closing-light">
+                      <g transform="scale(1 3.33333)">
+                        <circle r="32" fill="url(#closing-glow)"/>
+                        <circle r="4.6" fill="white"/>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+          </svg>
+          <h2>Thank you</h2>
+        </div>
       </section>
     </div>
   </main>
@@ -322,5 +637,13 @@
   <script src="./lineup.js"></script>
   <script src="./kepler.js"></script>
   <script src="./elements.js"></script>
+  <script src="./orbits.js"></script>
+  <script src="./directions.js"></script>
+  <script src="./vendor/blue-marble.js"></script>
+  <script src="./palmahim.js"></script>
+  <script src="./engines.js"></script>
+  <script src="./equation.js"></script>
+  <script src="./launch-history.js"></script>
+  <script src="./entities.js"></script>
 </body>
 </html>

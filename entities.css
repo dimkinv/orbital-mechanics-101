@@ -1,0 +1,46 @@
+body:has(#entities.present) #sky { opacity:.28; }
+#entities .element-copy { top:20px; width:365px; }
+#entities h2 { margin-bottom:20px; font-size:70px; }
+#entities .population button {
+  display:block; position:relative; width:100%; border:0; border-top:1px solid #a3d4ff38;
+  padding:12px 58px 12px 0; text-align:left; background:transparent; cursor:pointer;
+  font:500 21px/1.22 var(--r-main-font); color:#e3efff;
+}
+#entities [data-layer=active] { --tint:#73eeff; }
+#entities [data-layer=tracked] { --tint:#ffaf65; }
+#entities [data-layer=small] { --tint:#c3a2ff; }
+#entities .population strong {
+  display:block; font-size:33px; color:var(--tint); font-weight:600; letter-spacing:-.035em;
+}
+#entities .population span { display:block; color:#b4c8e0; font-size:17px; }
+#entities .population button::before, #entities .population button::after {
+  content:''; position:absolute; top:50%; border-radius:30px; transition:all .18s;
+}
+#entities .population button::before {
+  right:0; margin-top:-13px; width:48px; height:26px; background:#29374f;
+  box-shadow:inset 0 0 0 1px #b8dcff44;
+}
+#entities .population button::after {
+  right:26px; margin-top:-9px; width:18px; height:18px; background:#c0cee1;
+}
+#entities .population button[aria-pressed=true]::before { background:var(--tint); }
+#entities .population button[aria-pressed=true]::after { right:4px; background:#07152b; }
+#entities .population button:hover::before { box-shadow:0 0 12px var(--tint); }
+#entities .population-controls {
+  border-top:1px solid #a3d4ff38; display:flex; align-items:center; justify-content:space-between;
+  padding-top:16px; font-size:17px; font-variant-numeric:tabular-nums;
+}
+#entities .population-controls .minor { width:98px; padding:8px 0; }
+#entities .population-controls output { font-size:17px; font-weight:500; color:#deedff; }
+#entities .element-copy a { font-size:16px; color:#aac3dc; }
+#entities .element-view { cursor:grab; }
+#entities .element-view canvas {
+  mask-image:linear-gradient(to right, transparent, black 8%, black 92%, transparent),
+             linear-gradient(transparent, black 6%, black 85%, transparent 94%);
+  mask-composite:intersect;
+}
+#entities .element-view:active { cursor:grabbing; }
+#entities .population-caption {
+  position:absolute; right:0; bottom:9px; width:700px; text-align:center;
+  color:#b7cce4; font-size:17px; pointer-events:none;
+}

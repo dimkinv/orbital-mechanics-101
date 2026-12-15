@@ -1,10 +1,10 @@
-function createEarthScene(host) {
+function createSpaceScene(host,width=700,height=620) {
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
   renderer.setPixelRatio(Math.min(2, devicePixelRatio * 1.5));
-  renderer.setSize(700, 620, false);
+  renderer.setSize(width, height, false);
   host.append(renderer.domElement);
   const scene = new THREE.Scene();
-  const camera = new THREE.OrthographicCamera(-350, 350, 310, -310, 1, 1500);
+  const camera = new THREE.OrthographicCamera(-width/2, width/2, height/2, -height/2, 1, 1500);
   camera.position.z = 800;
   const world = new THREE.Group();
   scene.add(world);
@@ -19,6 +19,23 @@ function createEarthScene(host) {
     return mesh(parent, new THREE.CylinderGeometry(top, bottom, height, 64), material, y);
   }
 
+  scene.add(new THREE.HemisphereLight(0xe7f4ff,0x88afff,1.65));
+  function light(color, intensity, x, y, z) {
+    const sun = new THREE.DirectionalLight(color,intensity);
+    sun.position.set(x,y,z);
+    scene.add(sun);
+  }
+  light(0xfff1df, 2.15, -6, 6, 4);
+  light(0x60caff, 3.6, 4, 1, -3);
+  const paint = (color, gloss = 45) => new THREE.MeshPhongMaterial({
+    color, shininess: gloss, specular: 0x7991a5
+  });
+  return {renderer,scene,camera,world,mesh,cylinder,paint,clock:{value:0}};
+}
+
+function createEarthScene(host) {
+  const space=createSpaceScene(host);
+  const {mesh,world,clock}=space;
   // A coastline mask keeps the geography independent of the lighting and clouds.
   const mask = document.createElement('canvas');
   mask.width = 1800;
@@ -27,7 +44,6 @@ function createEarthScene(host) {
   ctx.scale(0.5, 0.5);
   ctx.fillStyle = 'white';
   ctx.fill(earthLand, 'evenodd');
-  const clock = { value: 0 };
   const radius = 153;
   const globe = mesh(world, new THREE.SphereGeometry(radius, 128, 96),
     new THREE.ShaderMaterial({
@@ -113,18 +129,7 @@ function createEarthScene(host) {
       }`
   })).position.z = -160;
 
-  scene.add(new THREE.HemisphereLight(0xe7f4ff,0x88afff,1.65));
-  function light(color, intensity, x, y, z) {
-    const sun = new THREE.DirectionalLight(color,intensity);
-    sun.position.set(x,y,z);
-    scene.add(sun);
-  }
-  light(0xfff1df, 2.15, -6, 6, 4);
-  light(0x60caff, 3.6, 4, 1, -3);
-  const paint = (color, gloss = 45) => new THREE.MeshPhongMaterial({
-    color, shininess: gloss, specular: 0x7991a5
-  });
-  return { renderer, scene, camera, world, globe, clock, radius, mesh, cylinder, paint };
+  return {...space,globe,radius};
 }
 function createSatellite(scene,mesh,paint,color) {
   const sat=new THREE.Group();

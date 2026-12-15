@@ -1,9 +1,4 @@
-function buildLaunch(slide, gravityTurn = false) {
-  const historical = slide.id === 'sputnik';
-  const host = slide.querySelector('.flight');
-  const cue = slide.querySelector('.fragment');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const { renderer, scene, camera, world, globe, clock, radius, mesh, cylinder, paint } = createEarthScene(host);
+function createLaunchVehicle({world,clock,radius,mesh,cylinder,paint}, historical=false) {
   const ivory = paint(0xf3f6fc);
   const red = paint(0xe63220);
   const graphite = paint(0x152135);
@@ -95,7 +90,23 @@ function buildLaunch(slide, gravityTurn = false) {
   const flash = new THREE.PointLight(0xff8435,0,145);
   ship.add(flash);
   flash.position.set(0,-9,18);
+  function exhaust(length) {
+    plume.visible = thrust.value > 0;
+    plume.scale.y = length/164;
+    plume.position.y = 1-length/2;
+    flash.intensity = thrust.value*5500*shipScale**2;
+  }
+  return {ship,pad,shipScale,thrust,exhaust};
+}
 
+function buildLaunch(slide, gravityTurn = false) {
+  const historical = slide.id === 'sputnik';
+  const host = slide.querySelector('.flight');
+  const cue = slide.querySelector('.fragment');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const earth = createEarthScene(host);
+  const { renderer, scene, camera, world, globe, clock, radius, mesh, paint } = earth;
+  const {ship,pad,shipScale,thrust,exhaust} = createLaunchVehicle(earth,historical);
   const mist = document.createElement('canvas');
   mist.width = mist.height = 96;
   const brush = mist.getContext('2d');
@@ -160,11 +171,7 @@ function buildLaunch(slide, gravityTurn = false) {
     const altitude = turn ? turn.update(t,thrust) : straightUp(t);
     if (mission) mission.update(elapsed);
     else globe.rotation.y = -1.87 + .17*Math.sin(clock.value*.085);
-    plume.visible = thrust.value > 0;
-    const length = Math.min(altitude/shipScale+5, (138+9*Math.sin(t*52))*thrust.value);
-    plume.scale.y = length/164;
-    plume.position.y = 1-length/2;
-    flash.intensity = thrust.value*5500*shipScale**2;
+    exhaust(Math.min(altitude/shipScale+5, (138+9*Math.sin(t*52))*thrust.value));
     vent(t);
     renderer.render(scene,camera);
   }

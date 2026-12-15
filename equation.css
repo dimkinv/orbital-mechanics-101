@@ -1,0 +1,46 @@
+#rocket-equation h2 {
+  position:absolute; top:14px; left:28px; font-size:45px; letter-spacing:-.045em; margin:0;
+}
+#rocket-equation sub { font-size:.65em; vertical-align:sub; line-height:0; }
+.rocket-formula {
+  position:absolute; top:8px; right:26px; color:#a4efff; font-size:25px; white-space:nowrap;
+}
+.rocket-formula > span { display:inline-block; font-size:48px; vertical-align:middle; }
+.rocket-formula .mass-ratio { text-align:center; font-size:17px; margin:0 4px; }
+.mass-ratio span { display:block; padding:1px 5px; }
+.mass-ratio span:first-child { border-bottom:1.5px solid; }
+#rocket-equation .element-copy { top:99px; width:412px; }
+#rocket-equation .element-copy h3 { font-size:26px; letter-spacing:-.025em; margin:0; }
+#rocket-equation .engine-spec { margin:14px 0 10px; font-size:19px; line-height:1.36; min-height:54px; }
+#rocket-equation .element-copy label { font-size:22px; color:#f3f7ff; }
+#rocket-equation input {
+  width:100%; display:block; cursor:pointer; height:20px; margin:0 0 10px;
+  accent-color:#84ebff; touch-action:pan-y;
+}
+#rocket-equation #earth-gravity { accent-color:#ffba72; }
+#rocket-equation [for="earth-gravity"] output { color:#ffba72; }
+#rocket-equation .element-row { gap:9px; margin:24px 0 0; flex-wrap:nowrap; }
+#rocket-equation .element-row button { padding:0 17px; height:48px; font-size:20px; white-space:nowrap; }
+#rocket-equation .minor[hidden] { display:none; }
+.flight-experiment { position:absolute; top:65px; right:0; width:600px; height:390px; }
+.flight-experiment canvas { width:100%; height:100%; display:block; }
+.tank-gauge { position:absolute; left:454px; top:101px; font-size:16px; color:#c4d9ed; }
+.tank-gauge output { display:block; font-size:23px; color:#ffba72; font-weight:600; }
+.tank-gauge div { width:109px; height:6px; overflow:hidden; border-radius:3px; background:#354557; }
+.tank-gauge i { display:block; background:#ffba72; width:100%; height:100%; transform-origin:left; }
+.flight-report {
+  position:absolute; top:450px; width:604px; right:0; text-align:center;
+}
+#rocket-equation .flight-report h3 { font-size:26px; margin:0 0 5px; color:#85edff; }
+#rocket-equation .flight-report p { font-size:19px; margin:0; color:#e2efff; }
+#rocket-equation[data-flight="heavy"] h3,#rocket-equation[data-flight="empty"] h3,
+#rocket-equation[data-flight="short"] h3 { color:#ffba72; }
+#rocket-equation[data-flight="orbit"] h3 { color:#94ffbe; }
+.flight-metrics {
+  display:grid; grid-template-columns:repeat(4,1fr); position:absolute;
+  top:531px; left:27px; right:27px; padding-top:10px; border-top:1px solid #5486a477;
+  font-size:19px; text-align:center; color:#c5d9ef;
+}
+.flight-metrics div + div { border-left:1px solid #6395b566; }
+.flight-metrics output { display:block; color:#85edff; font-weight:600; font-size:26px; font-variant-numeric:tabular-nums; }
+.flight-metrics div:last-child output { color:#ffba72; }

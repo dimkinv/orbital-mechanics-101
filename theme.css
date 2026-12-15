@@ -49,6 +49,46 @@ main.reveal {
   color: var(--r-link-color);
 }
 
+.reveal #demo-time h2 {
+  margin:0 0 12px 40px;
+  font-size:116px;
+  line-height:1;
+  letter-spacing:-.045em;
+}
+.reveal #demo-time p {
+  margin:0 0 64px 46px;
+  font-size:33px;
+  color:#89eaff;
+}
+.reveal:has(:is(#demo-time,#thank-you).present):not(.overview) :is(.slide-number,.controls,.progress) {
+  display:none !important;
+}
+
+.closing-scene { position:relative; height:600px; }
+.closing-scene svg { position:absolute; inset:0; width:100%; height:100%; }
+.reveal #thank-you h2 {
+  position:absolute; inset:143px 0 auto; margin:0; text-align:center;
+  font-size:124px; line-height:1; letter-spacing:-.055em;
+  background:linear-gradient(176deg,#fff 38%,#b4e2ff 95%);
+  background-clip:text; color:transparent;
+}
+.closing-orbit { transform:rotate(28deg); }
+.closing-light { transform:rotate(-28deg); }
+@media (prefers-reduced-motion:no-preference) {
+  #thank-you.present .closing-orbit { animation:closing-lap 15s linear infinite; }
+  #thank-you.present .closing-light { animation:closing-counter 15s linear infinite; }
+  #thank-you.present h2 { animation:closing-entrance 1.15s ease-out both; }
+  @keyframes closing-lap {
+    to { transform:rotate(388deg); }
+  }
+  @keyframes closing-counter {
+    to { transform:rotate(-388deg); }
+  }
+  @keyframes closing-entrance {
+    from { opacity:0; transform:translateY(14px); letter-spacing:-.025em; }
+  }
+}
+
 .reveal .slides li + li {
   margin-top: 0.35em;
 }
